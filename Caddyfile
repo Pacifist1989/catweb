@@ -1,0 +1,9 @@
+# Replace news.example.com with your domain. For local testing use:
+#   :80 {
+#     reverse_proxy app:8000
+#   }
+
+news.example.com {
+    encode gzip
+    reverse_proxy app:8000
+}

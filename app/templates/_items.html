@@ -1,0 +1,9 @@
+{% if items %}
+<ul class="items">
+  {% for item in items %}
+    {% include "_item.html" %}
+  {% endfor %}
+</ul>
+{% else %}
+<p class="empty">No items. Try the refresh button or visit <a href="{{ url_for('sources.list_sources') }}">sources</a>.</p>
+{% endif %}

@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}sources — catweb{% endblock %}
+{% block content %}
+<h1>sources</h1>
+
+<table class="sources">
+  <thead>
+    <tr><th>name</th><th>kind</th><th>cat</th><th>last</th><th>status</th><th>fail</th><th></th></tr>
+  </thead>
+  <tbody>
+    {% for s in sources %}
+    <tr class="{% if not s.enabled %}disabled{% endif %} {% if s.consecutive_failures > 0 %}failing{% endif %}">
+      <td>{{ s.name }}</td>
+      <td>{{ s.kind }}</td>
+      <td>{{ s.category }}</td>
+      <td>{{ s.last_fetched_at|humantime }}</td>
+      <td class="status">{{ s.last_status or '—' }}</td>
+      <td>{{ s.consecutive_failures }}</td>
+      <td class="actions">
+        <form method="post" action="{{ url_for('sources.toggle', source_id=s.id) }}">
+          <button>{% if s.enabled %}disable{% else %}enable{% endif %}</button>
+        </form>
+        {% if s.consecutive_failures > 0 %}
+        <form method="post" action="{{ url_for('sources.reset_failures', source_id=s.id) }}">
+          <button>reset</button>
+        </form>
+        {% endif %}
+        <form method="post" action="{{ url_for('sources.delete', source_id=s.id) }}"
+              onsubmit="return confirm('Delete {{ s.name }}?');">
+          <button>delete</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<h2>add source</h2>
+<form method="post" action="{{ url_for('sources.create_source') }}" class="add-source">
+  <label>name <input name="name" required></label>
+  <label>kind
+    <select name="kind">
+      <option value="rss">rss</option>
+      <option value="youtube">youtube</option>
+      <option value="reddit">reddit</option>
+      <option value="headless">headless</option>
+    </select>
+  </label>
+  <label>category
+    <select name="category">
+      <option value="ai">ai</option>
+      <option value="world">world</option>
+    </select>
+  </label>
+  <label>url / id <input name="url_or_id" required size="50"></label>
+  <label>config_json <input name="config_json" value="{}" size="60" placeholder='{"item_selector":".card","title_selector":"h3","link_selector":"a","profile":"nyt"}'></label>
+  <button>add</button>
+</form>
+{% endblock %}

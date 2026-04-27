@@ -1,0 +1,23 @@
+{% set is_read = item.read_at is not none %}
+<li class="item {% if is_read %}read{% endif %}" id="item-{{ item.id }}">
+  <div class="row">
+    <a class="title" href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{{ item.title }}</a>
+    <span class="meta">
+      <span class="cat cat-{{ item.source_category }}">{{ item.source_category }}</span>
+      <span class="src">{{ item.source_name }}</span>
+      <span class="time">{{ item.published_at|humantime }}</span>
+    </span>
+  </div>
+  {% if item.summary %}
+    <div class="summary">{{ item.summary|striptags|truncate(280) }}</div>
+  {% endif %}
+  <div class="actions">
+    {% if is_read %}
+      <button hx-post="{{ url_for('items.mark_unread', item_id=item.id) }}"
+              hx-target="#item-{{ item.id }}" hx-swap="outerHTML">↺ unread</button>
+    {% else %}
+      <button hx-post="{{ url_for('items.mark_read', item_id=item.id) }}"
+              hx-target="#item-{{ item.id }}" hx-swap="outerHTML">✓ read</button>
+    {% endif %}
+  </div>
+</li>

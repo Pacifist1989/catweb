@@ -1,0 +1,81 @@
+# Default sources for the AI + World aggregator. Edit freely, then run:
+#   python scripts/seed_db.py
+# To re-seed: python scripts/seed_db.py --reset
+
+ai:
+  - name: smol.ai newsletter
+    kind: rss
+    url_or_id: https://news.smol.ai/rss.xml
+
+  - name: The Batch (DeepLearning.AI)
+    kind: rss
+    url_or_id: https://www.deeplearning.ai/the-batch/rss/
+
+  - name: OpenAI blog
+    kind: rss
+    url_or_id: https://openai.com/blog/rss/
+
+  - name: HN AI filter
+    kind: rss
+    url_or_id: https://hnrss.org/newest?q=AI+OR+LLM&points=50
+
+  - name: r/LocalLLaMA
+    kind: reddit
+    url_or_id: LocalLLaMA
+
+  - name: r/MachineLearning
+    kind: reddit
+    url_or_id: MachineLearning
+
+  # Headless / logged-in examples — only activated if you create the cookie profile.
+  # - name: The Information (AI)
+  #   kind: headless
+  #   url_or_id: https://www.theinformation.com/topics/ai
+  #   enabled: false
+  #   config_json:
+  #     item_selector: "article"
+  #     title_selector: "h2 a, h3 a"
+  #     link_selector: "h2 a, h3 a"
+  #     profile: theinformation
+
+  # - name: X home timeline
+  #   kind: headless
+  #   url_or_id: https://x.com/home
+  #   enabled: false
+  #   config_json:
+  #     site_key: x
+  #     profile: x
+  #     max_items: 30
+
+world:
+  - name: BBC World
+    kind: rss
+    url_or_id: https://feeds.bbci.co.uk/news/world/rss.xml
+
+  - name: Guardian World
+    kind: rss
+    url_or_id: https://www.theguardian.com/world/rss
+
+  - name: NPR News
+    kind: rss
+    url_or_id: https://feeds.npr.org/1004/rss.xml
+
+  - name: AP News
+    kind: rss
+    url_or_id: https://apnews.com/index.rss
+
+  - name: Al Jazeera
+    kind: rss
+    url_or_id: https://www.aljazeera.com/xml/rss/all.xml
+
+  - name: r/worldnews
+    kind: reddit
+    url_or_id: worldnews
+
+  # - name: NYT World
+  #   kind: headless
+  #   url_or_id: https://www.nytimes.com/section/world
+  #   enabled: false
+  #   config_json:
+  #     site_key: nyt
+  #     profile: nyt
