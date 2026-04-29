@@ -1,0 +1,362 @@
+/* Catweb — visual design.
+   Big tappable cards, generous whitespace, calm warm palette. Mobile-first. */
+
+:root {
+  --bg: #f6f1e8;
+  --surface: #ffffff;
+  --ink: #1f1d1a;
+  --ink-soft: #5b554d;
+  --accent: #c2410c;
+  --accent-soft: #fed7aa;
+  --user-bubble: #e9deca;
+  --shadow: 0 6px 18px rgba(31, 29, 26, 0.08);
+  --shadow-strong: 0 12px 32px rgba(31, 29, 26, 0.14);
+  --radius: 18px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: ui-serif, Georgia, "Times New Roman", serif;
+  font-size: 17px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+}
+
+a { color: var(--accent); }
+
+/* --- Top bar --------------------------------------------------------- */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 24px;
+  border-bottom: 1px solid rgba(31, 29, 26, 0.08);
+  background: var(--bg);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.brand {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-size: 22px;
+}
+
+.brand-mark.accent { color: var(--accent); font-style: italic; }
+
+.metric {
+  font-size: 14px;
+  color: var(--ink-soft);
+  text-align: right;
+  line-height: 1.25;
+}
+
+.metric #metric-pct {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.metric-detail {
+  display: block;
+  font-size: 12px;
+  opacity: 0.75;
+}
+
+/* --- Main layout ----------------------------------------------------- */
+
+.root {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 32px 24px 120px;
+}
+
+.screen-title {
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 8px 0 6px;
+}
+
+.screen-subtitle {
+  color: var(--ink-soft);
+  margin: 0 0 28px;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--ink-soft);
+  margin-bottom: 16px;
+  padding: 6px 0;
+}
+
+.back-link:hover { color: var(--ink); }
+
+/* --- Card grid (welcome / categories / starters) -------------------- */
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 22px 22px 24px;
+  text-align: left;
+  box-shadow: var(--shadow);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 130px;
+}
+
+.card:hover { transform: translateY(-2px); box-shadow: var(--shadow-strong); }
+.card:active { transform: translateY(0); box-shadow: var(--shadow); }
+
+.card-emoji { font-size: 30px; line-height: 1; }
+.card-title {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.card-subtitle {
+  color: var(--ink-soft);
+  font-size: 14px;
+  margin-top: auto;
+}
+
+/* Starter cards are a bit denser and longer-form. */
+.card.starter {
+  min-height: 110px;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+/* --- Transcript ------------------------------------------------------- */
+
+.transcript {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-bottom: 16px;
+}
+
+.bubble {
+  max-width: 760px;
+  padding: 16px 20px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  font-size: 16px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.bubble.user {
+  background: var(--user-bubble);
+  align-self: flex-end;
+  max-width: 600px;
+}
+
+.bubble.assistant {
+  background: var(--surface);
+  align-self: flex-start;
+}
+
+.bubble.assistant .cursor {
+  display: inline-block;
+  width: 8px;
+  height: 1em;
+  background: var(--accent);
+  vertical-align: text-bottom;
+  margin-left: 2px;
+  animation: blink 1s steps(2, start) infinite;
+}
+
+@keyframes blink {
+  to { visibility: hidden; }
+}
+
+/* Markdown-ish styling for assistant bubble. */
+.bubble.assistant p { margin: 0 0 10px; }
+.bubble.assistant p:last-child { margin-bottom: 0; }
+.bubble.assistant code {
+  background: rgba(31, 29, 26, 0.06);
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 0.92em;
+}
+.bubble.assistant pre {
+  background: #1f1d1a;
+  color: #f6f1e8;
+  padding: 14px 16px;
+  border-radius: 12px;
+  overflow-x: auto;
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 10px 0;
+}
+.bubble.assistant pre code {
+  background: transparent;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+.bubble.assistant ul, .bubble.assistant ol { padding-left: 22px; margin: 6px 0 10px; }
+.bubble.assistant strong { color: var(--ink); }
+
+/* --- Suggestion chips ------------------------------------------------ */
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 4px 0 12px;
+}
+
+.chip {
+  background: var(--surface);
+  border: 1px solid rgba(31, 29, 26, 0.12);
+  border-radius: 999px;
+  padding: 10px 16px;
+  font-size: 15px;
+  transition: background 0.12s, border-color 0.12s, transform 0.12s;
+}
+
+.chip:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.chip.done {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+.chip.done:hover { background: #9c350a; }
+
+.chip.recovery {
+  background: #fff;
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.chips-loading {
+  color: var(--ink-soft);
+  font-size: 14px;
+  font-style: italic;
+}
+
+/* --- Error state ----------------------------------------------------- */
+
+.error-card {
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  margin: 12px 0 16px;
+  color: #7c2d12;
+}
+
+.error-card h3 { margin: 0 0 6px; font-size: 18px; }
+.error-card p { margin: 0 0 12px; }
+
+/* --- Type-instead escape hatch (deliberately quiet) ------------------ */
+
+.type-fallback {
+  margin-top: 36px;
+  padding-top: 18px;
+  border-top: 1px dashed rgba(31, 29, 26, 0.15);
+  text-align: center;
+}
+
+.type-fallback summary {
+  display: inline-block;
+  color: var(--ink-soft);
+  font-size: 13px;
+  cursor: pointer;
+  user-select: none;
+  list-style: none;
+}
+
+.type-fallback summary::-webkit-details-marker { display: none; }
+
+.type-fallback[open] summary { color: var(--ink); }
+
+.type-form {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.type-form textarea {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(31, 29, 26, 0.18);
+  font-family: inherit;
+  font-size: 15px;
+  resize: vertical;
+  min-height: 64px;
+  background: var(--surface);
+}
+
+.type-form button {
+  background: var(--accent);
+  color: white;
+  border-radius: 12px;
+  padding: 0 18px;
+  font-weight: 500;
+}
+
+/* --- Loader / spinner ----------------------------------------------- */
+
+.loader {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(31, 29, 26, 0.2);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* --- Responsive tweaks ---------------------------------------------- */
+
+@media (max-width: 600px) {
+  .root { padding: 20px 16px 100px; }
+  .screen-title { font-size: 24px; }
+  .topbar { padding: 14px 16px; }
+  .metric { font-size: 12px; }
+  .card { padding: 18px; min-height: 110px; }
+  .card-title { font-size: 17px; }
+  .bubble { font-size: 15px; }
+}

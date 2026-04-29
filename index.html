@@ -1,27 +1,28 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
   <head>
-    <style type="text/css">
-      body {
-        background: black;
-        color: white;
-      }
-      div.container {
-        max-width: 500px;
-        margin: 100px auto;
-        border: 20px solid white;
-        padding: 10px;
-        text-align: center;
-      }
-      h4 {
-        text-transform: uppercase;
-      }
-    </style>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Catweb — vibe coding for everyone</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
   </head>
   <body>
-    <div class="container">
-      <h4>Vineet's Totally Random Cat Gif of the day</h4>
-      <img src="{{url}}" />
-      <p><small>Courtesy: <a href="http://www.buzzfeed.com/copyranter/the-best-cat-gif-post-in-the-history-of-cat-gifs">Buzzfeed</a></small></p>
-    </div>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">cat</span><span class="brand-mark accent">web</span>
+      </div>
+      <div class="metric" id="metric" title="Selections vs. typed — the more you tap, the better">
+        <span id="metric-pct">100%</span> selections
+        <span class="metric-detail">
+          <span id="metric-sel">0</span> taps · <span id="metric-typed">0</span> typed
+        </span>
+      </div>
+    </header>
+
+    <main id="root" class="root">
+      <!-- screens get rendered here by app.js -->
+    </main>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
   </body>
 </html>
